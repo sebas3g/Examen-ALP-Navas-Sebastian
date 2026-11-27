@@ -31,6 +31,14 @@ public class Estudiante {
 
         return (double) suma / calificaciones.length;
     }
+    public String obtenerEstado(double notaMinima) {
+
+    if (calcularPromedio() >= notaMinima) {
+        return "APROBADO";
+    } else {
+        return "REPROBADO";
+    }
+}
 
     public int obtenerMayorNota() {
         int mayor = calificaciones[0];
