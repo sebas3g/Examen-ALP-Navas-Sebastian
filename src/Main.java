@@ -18,7 +18,7 @@ public class Main {
 
         int opcion;
 
-        // Cambiar según la variante del examen
+        // Cambiar segun la variante del examen
         double notaMinima = 11;
 
         do {
@@ -46,24 +46,24 @@ public class Main {
                     int[] notas = new int[3];
 
                     for (int i = 0; i < 3; i++) {
-                        System.out.print("Nota " + (i + 1) + " (0-20): ");
+
+                    do {
+                        System.out.print("Ingrese la nota " + (i + 1) + " (0-20): ");
                         notas[i] = entrada.nextInt();
-                    }
-                    entrada.nextLine();
 
-                    boolean validas = true;
-
-                    for (int nota : notas) {
-                        if (nota < 0 || nota > 20) {
-                            validas = false;
+                        if (notas[i] < 0 || notas[i] > 20) {
+                            System.out.println("Nota incorrecta. Ingrese una nota valida.");
                         }
-                    }
+
+                    } while (notas[i] < 0 || notas[i] > 20);
+                }
+
+                    entrada.nextLine();
 
                     if (codigo.trim().isEmpty() ||
                         nombre.trim().isEmpty() ||
                         codigo.contains(";") ||
-                        nombre.contains(";") ||
-                        !validas) {
+                        nombre.contains(";")) {
 
                         System.out.println("Datos incorrectos.");
                     } else {
@@ -108,6 +108,8 @@ public class Main {
                                 encontrado.getNombre());
                         System.out.println("Promedio: " +
                                 encontrado.calcularPromedio());
+                        System.out.println("Estado: " +
+                                encontrado.obtenerEstado(notaMinima));
                     } else {
                         System.out.println("Estudiante no encontrado.");
                     }
